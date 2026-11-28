@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.152.0-aio.1 - 2026-11-28
+
+### Fixes
+
+- Update SigNoz with persistent telemetry and working percentile queries (#104)
+
+### Maintenance
+
+- Update upstream pins for signoz-aio (#108)
+
 ## v0.151.0-aio.1 - 2026-11-24
 
 ### Fixes
