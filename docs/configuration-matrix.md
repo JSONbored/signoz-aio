@@ -209,6 +209,38 @@ locally boot-test through environment propagation.
 | `SIGNOZ_AUDITOR_OTLPHTTP_RETRY_MAX__ELAPSED__TIME`                           | exposed | `60s`                                  | Audit retry maximum elapsed time.                                           |
 | `SIGNOZ_CLOUDINTEGRATION_AGENT_VERSION`                                      | exposed | `v0.0.8`                               | Upstream cloud integration agent version.                                   |
 
+## Upstream v0.152.0 Additions
+
+Settings upstream `conf/example.yaml` gained between v0.120.0 and v0.152.0.
+
+| Setting                                                      | Status  | Default          | Notes                                                                                                   |
+| ------------------------------------------------------------ | ------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `SIGNOZ_APISERVER_READ__TIMEOUT`                             | exposed | `60s`            | Maximum time to read a whole API request, including the body.                                           |
+| `SIGNOZ_APISERVER_WRITE__TIMEOUT`                            | exposed | `0`              | Keep at 0: any other value cuts off streaming endpoints such as log live tail, SSE and raw data export. |
+| `SIGNOZ_QUERIER_LOG__TRACE__ID__WINDOW__PADDING`             | exposed | `5m`             | Time padding around a trace's span window when finding its logs by trace ID.                            |
+| `SIGNOZ_QUERIER_SCHEMAMETADATASTORE_CACHE__TTL`              | exposed | `0s`             | How long the querier caches telemetry schema metadata; 0s disables the cache.                           |
+| `SIGNOZ_TRACES_WATERFALL_SPAN__PAGE__SIZE`                   | exposed | `500`            | Spans returned per request when a trace is too large to show at once.                                   |
+| `SIGNOZ_TRACES_WATERFALL_MAX__DEPTH__TO__AUTO__EXPAND`       | exposed | `5`              | Descendant depth auto-expanded under the selected span.                                                 |
+| `SIGNOZ_TRACES_WATERFALL_MAX__LIMIT__TO__SELECT__ALL__SPANS` | exposed | `10000`          | Traces with fewer spans than this are returned whole, without windowing.                                |
+| `SIGNOZ_TRACES_FLAMEGRAPH_MAX__SELECTED__LEVELS`             | exposed | `50`             | Depth levels included in a windowed flamegraph response.                                                |
+| `SIGNOZ_TRACES_FLAMEGRAPH_MAX__SPANS__PER__LEVEL`            | exposed | `100`            | Spans per level before sampling applies.                                                                |
+| `SIGNOZ_TRACES_FLAMEGRAPH_SAMPLING__TOP__LATENCY__COUNT`     | exposed | `5`              | Highest-latency spans always kept when a level is sampled.                                              |
+| `SIGNOZ_TRACES_FLAMEGRAPH_SAMPLING__BUCKET__COUNT`           | exposed | `50`             | Timestamp buckets used for uniform sampling within a level.                                             |
+| `SIGNOZ_TRACES_FLAMEGRAPH_SELECT__ALL__SPANS__LIMIT`         | exposed | `100000`         | Traces with fewer spans than this are returned whole, without windowing or sampling.                    |
+| `SIGNOZ_AUTHZ_OPENFGA_MAX__TUPLES__PER__WRITE`               | exposed | `300`            | Maximum authorization tuples per OpenFGA write.                                                         |
+| `SIGNOZ_AUDITOR_KAFKA_BROKERS`                               | exposed | `localhost:9092` | Kafka brokers used when the auditor provider is kafka (an enterprise provider).                         |
+| `SIGNOZ_AUDITOR_KAFKA_TOPIC`                                 | exposed | blank            | Kafka topic for audit events as OTLP protobuf.                                                          |
+| `SIGNOZ_AUDITOR_KAFKA_CLIENT__ID`                            | exposed | `signoz`         | Kafka client ID for the audit exporter.                                                                 |
+| `SIGNOZ_AUDITOR_KAFKA_COMPRESSION`                           | exposed | `lz4`            | Kafka compression codec for audit batches.                                                              |
+| `SIGNOZ_AUDITOR_KAFKA_SHUTDOWN__TIMEOUT`                     | exposed | `30s`            | Time allowed to flush audit events to Kafka on shutdown.                                                |
+| `SIGNOZ_AUDITOR_KAFKA_TLS_ENABLED`                           | exposed | `false`          | Use TLS for the Kafka connection.                                                                       |
+| `SIGNOZ_AUDITOR_KAFKA_TLS_CA__FILE`                          | exposed | blank            | Path inside the container to the Kafka CA certificate.                                                  |
+| `SIGNOZ_AUDITOR_KAFKA_TLS_CERT__FILE`                        | exposed | blank            | Path inside the container to the Kafka client certificate.                                              |
+| `SIGNOZ_AUDITOR_KAFKA_TLS_KEY__FILE`                         | exposed | blank            | Path inside the container to the Kafka client key.                                                      |
+| `SIGNOZ_WEB_SETTINGS_SENTRY_ENABLED`                         | exposed | `false`          | Report frontend errors to your own Sentry project.                                                      |
+| `SIGNOZ_WEB_SETTINGS_SENTRY_DSN`                             | exposed | blank            | DSN of your Sentry project for frontend errors.                                                         |
+| `SIGNOZ_WEB_SETTINGS_SENTRY_TUNNEL`                          | exposed | blank            | Optional tunnel URL that relays Sentry events past ad blockers.                                         |
+
 ## Auth And Token Lifetimes
 
 | Setting                                            | Status           | Default   | Notes                                              |
@@ -245,6 +277,13 @@ locally boot-test through environment propagation.
 | `SIGNOZ_AUDITOR_OTLPHTTP_HEADERS`                                                                                                                                           | supported-not-CA-exposed | Arbitrary OTLP HTTP header maps are not represented safely in the CA form.                                |
 | `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__CA` / `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__CERT` / `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__KEY`                | supported-not-CA-exposed | Raw multi-line PEM material is not suitable for a CA variable field; file-path variants are exposed.      |
 | `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__CA__REF` / `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__CERT__REF` / `SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__KEY__REF` | not-applicable           | Secret-manager references are not wired into this single-container Unraid deployment.                     |
+| `SIGNOZ_APISERVER_ADDRESS`                                                                                                                                                  | internal                 | The AIO wrapper binds the API server behind its bundled gateway; moving it breaks the published ports.    |
+| `SIGNOZ_AUTHZ_PROVIDER`                                                                                                                                                     | internal                 | OpenFGA is the only upstream provider.                                                                    |
+| `SIGNOZ_ALERTMANAGER_SIGNOZ_TEMPLATES`                                                                                                                                      | internal                 | Alertmanager templates are the upstream files copied into the image.                                      |
+| `SIGNOZ_METERREPORTER_INTERVAL` / `SIGNOZ_METERREPORTER_BACKFILL` / `SIGNOZ_METERREPORTER_JITTER`                                                                           | not-applicable           | Usage metering for licensed (enterprise) installs, which this community image is not.                     |
+| `SIGNOZ_WEB_SETTINGS_POSTHOG_ENABLED` / `SIGNOZ_WEB_SETTINGS_POSTHOG_KEY` / `SIGNOZ_WEB_SETTINGS_POSTHOG_API__HOST` / `SIGNOZ_WEB_SETTINGS_POSTHOG_UI__HOST`                | not-applicable           | SigNoz's own product analytics in the frontend, off by default; the AIO keeps it off.                     |
+| `SIGNOZ_WEB_SETTINGS_APPCUES_ENABLED` / `SIGNOZ_WEB_SETTINGS_APPCUES_APP__ID`                                                                                               | not-applicable           | SigNoz's own onboarding-tour account.                                                                     |
+| `SIGNOZ_WEB_SETTINGS_PYLON_ENABLED` / `SIGNOZ_WEB_SETTINGS_PYLON_APP__ID` / `SIGNOZ_WEB_SETTINGS_PYLON_IDENTITY__SECRET`                                                    | not-applicable           | SigNoz's own support-chat account.                                                                        |
 
 ## Bundled ClickHouse And ZooKeeper
 

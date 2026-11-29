@@ -9,7 +9,7 @@ from defusedxml import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_MATRIX = ROOT / "docs" / "configuration-matrix.md"
 UPSTREAM_SIGNOZ_ENV_FIXTURE = (
-    ROOT / "tests" / "fixtures" / "signoz-v0.120.0-upstream-env.txt"
+    ROOT / "tests" / "fixtures" / "signoz-v0.152.0-upstream-env.txt"
 )
 
 SECRET_KEYWORDS = (
@@ -256,7 +256,7 @@ def test_beginner_surface_is_minimal_and_fixed_booleans_are_dropdowns() -> None:
         }, f"{target} should use a pipe-delimited Unraid dropdown"
 
     expected_dropdowns = {
-        "SIGNOZ_AUDITOR_PROVIDER": "noop|otlphttp",
+        "SIGNOZ_AUDITOR_PROVIDER": "noop|otlphttp|kafka",
         "SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__MAX__VERSION": "upstream|TLS12|TLS13",
         "SIGNOZ_ALERTMANAGER_SIGNOZ_GLOBAL_SMTP__TLS__MIN__VERSION": "upstream|TLS12|TLS13",
         "SIGNOZ_CACHE_PROVIDER": "memory|redis",
