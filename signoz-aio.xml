@@ -25,9 +25,10 @@ Install it, keep the defaults, and point your OpenTelemetry senders at the publi
 5. Optional: enable the built-in local host agent and explicitly fill the advanced host/Docker path fields if you want this same Unraid machine to forward host metrics, Docker metrics, and Docker logs into SigNoz.&#xD;
 &#xD;
 [b]Resource Note:[/b] ClickHouse makes SigNoz powerful, but also heavier on RAM, disk, and startup time than lighter AIO apps.</Overview>
-  <Changes>### 2026-11-28&#xD;
+  <Changes>### 2026-11-29&#xD;
 - Generated from CHANGELOG.md during release preparation. Do not edit manually.&#xD;
-- Move to the shared aio-base s6-overlay 3.2.3.2</Changes>
+- Update base images to v3.24.4 (#113)&#xD;
+- Offer the settings SigNoz added through v0.152.0 and rebase the parity fixture</Changes>
   <Category>Network:Management Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/JSONbored/awesome-unraid/main/signoz-aio.xml</TemplateURL>
