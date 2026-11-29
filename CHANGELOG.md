@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.152.0-aio.3 - 2026-11-29
+
+### Dependency Updates
+
+- Update base images to v3.24.4 (#113)
+
+### Features
+
+- Offer the settings SigNoz added through v0.152.0 and rebase the parity fixture
+
 ## v0.152.0-aio.2 - 2026-11-28
 
 ### Build
