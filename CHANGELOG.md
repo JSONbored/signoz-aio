@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.153.0-aio.1 - 2026-12-04
+
+### Maintenance
+
+- Bump signoz to v0.153.0 (#116)
+
 ## v0.152.0-aio.3 - 2026-11-29
 
 ### Dependency Updates
